@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 
-test('原包创建手动快照 → 新包读取、冲突重试和恢复 → 重启并从恢复前版本撤回', async (t) => {
+test('模拟共用存储的格式兼容性：原包创建手动快照 → 新包读取、冲突重试和恢复 → 重启并从恢复前版本撤回', async (t) => {
   const home = fs.mkdtempSync(join(tmpdir(), 'av-upgrade-'))
   t.after(() => fs.rmSync(home, { recursive: true, force: true }))
   for (const k of Object.keys(process.env)) delete process.env[k]

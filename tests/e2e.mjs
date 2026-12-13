@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 import { test, after } from 'node:test'
-import activate from '../agentvault/src/worker.ts'
+import activate from '../src/worker.ts'
 import {
   archive,
   allowed,
@@ -14,7 +14,7 @@ import {
   restore,
   hash,
   register,
-} from '../agentvault/src/core.ts'
+} from '../src/core.ts'
 const home = fs.realpathSync(fs.mkdtempSync(join(tmpdir(), 'av-test-')))
 after(() => fs.rmSync(home, { recursive: true, force: true }))
 const a = join(home, 'A'),
@@ -309,7 +309,7 @@ test('发现只查约定目录一级元数据，拒绝链接、越界、重复�
   assert.equal((await ok('history', { bot: candidate })).options.length, 1)
 })
 test('中文行对齐、空文件、末尾换行、超限降级及记忆逐页保护', async () => {
-  const { compare } = await import('../agentvault/src/diff.ts')
+  const { compare } = await import('../src/diff.ts')
   assert.deepEqual(
     compare('甲\n删\n乙', '甲\n添\n乙').map((x) => x.sign),
     [' ', '-', '+', ' '],

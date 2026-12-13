@@ -1,12 +1,15 @@
 """Prepare visual-only copies in a disposable lab. Never edit the release."""
 from pathlib import Path
 import sys,shutil
-src=Path(__file__).resolve().parents[1]/'agentvault'
+src=Path(__file__).resolve().parents[1]
 lab=Path(sys.argv[1]).resolve()
 assert lab!=src and lab.name=='lab'
 for stage in ['history','diff','conflict']:
     folder=lab/stage
-    shutil.copytree(src,folder,dirs_exist_ok=True,ignore=shutil.ignore_patterns('.orca','node_modules'))
+    folder.mkdir(parents=True)
+    shutil.copytree(src/'src',folder/'src')
+    for name in ['orca-plugin.json','tsconfig.json']:
+        shutil.copy2(src/name,folder/name)
     p=folder/'src/panel.tsx'
     setup="""
   const root='/lab/home/.orca/bots/小舟'

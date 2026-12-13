@@ -1,6 +1,8 @@
 {
   "manifestVersion": 2,
   "id": "agentvault",
+  "publisher": "xbsheng",
+  "license": "MIT",
   "name": "AgentVault",
   "version": "0.1.1",
   "description": "本机 Bot 快照、审阅恢复与私有技能共享",
