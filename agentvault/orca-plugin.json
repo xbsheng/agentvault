@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 2,
+  "id": "agentvault",
+  "name": "AgentVault",
+  "version": "0.1.1",
+  "description": "本机 Bot 快照、审阅恢复与私有技能共享",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "agentvault",
+        "title": "AgentVault",
+        "icon": "database",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    }
+  ]
+}
